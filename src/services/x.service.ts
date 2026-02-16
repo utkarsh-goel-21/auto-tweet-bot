@@ -1,4 +1,5 @@
 import { TwitterApi } from "twitter-api-v2";
+import { retryWithBackoff } from "../utils/retry.js";
 
 const client = new TwitterApi({
   appKey: process.env.X_API_KEY!,
@@ -10,13 +11,15 @@ const client = new TwitterApi({
 const rwClient = client.readWrite;
 
 export async function postTweet(content: string): Promise<void> {
-  try {
-    const tweet = await rwClient.v2.tweet({
-      text: content,
-    });
-    console.log("✅ Tweet posted successfully:", tweet.data.id);
-  } catch (error) {
-    console.error("❌ Error posting tweet:", error);
-    throw error;
-  }
+  await retryWithBackoff(
+    async () => {
+      const tweet = await rwClient.v2.tweet({
+        text: content,
+      });
+      console.log("✅ Tweet posted successfully:", tweet.data.id);
+    },
+    3,
+    5000,
+    "X API post",
+  );
 }
