@@ -1,3 +1,5 @@
+import dotenv from "dotenv";
+dotenv.config();
 import Groq from "groq-sdk";
 import { retryWithBackoff } from "../utils/retry.js";
 
@@ -23,7 +25,8 @@ export async function generateMotivationalQuote(): Promise<string> {
         ],
         model: "openai/gpt-oss-120b",
         temperature: 0.9,
-        max_tokens: 100,
+        max_tokens: 300,
+        include_reasoning: false,
       });
 
       return completion.choices[0]?.message?.content?.trim() || "";

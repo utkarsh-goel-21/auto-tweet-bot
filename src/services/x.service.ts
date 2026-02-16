@@ -1,3 +1,5 @@
+import dotenv from "dotenv";
+dotenv.config();
 import { TwitterApi } from "twitter-api-v2";
 import { retryWithBackoff } from "../utils/retry.js";
 

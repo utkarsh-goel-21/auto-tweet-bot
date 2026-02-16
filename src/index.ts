@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+dotenv.config();
 import cron from "node-cron";
 import { generateMotivationalQuote } from "./services/groq.service.js";
 import { postTweet } from "./services/x.service.js";
@@ -6,8 +7,6 @@ import {
   generateRandomPostingTimes,
   shouldPostNow,
 } from "./services/scheduler.service.js";
-
-dotenv.config();
 
 const POSTS_PER_DAY = 10;
 let scheduledHours: number[] = [];
