@@ -1,0 +1,27 @@
+import Groq from "groq-sdk";
+
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY,
+});
+
+export async function generateMotivationalQuote(): Promise<string> {
+  const completion = await groq.chat.completions.create({
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are a thoughtful writer who creates short, authentic motivational quotes that sound human and genuine. Never use clichés or corporate speak. Write naturally as if texting a friend words of encouragement.",
+      },
+      {
+        role: "user",
+        content:
+          "Generate one short motivational or peaceful quote (max 280 characters). Make it feel genuine, human, and authentic - not AI-generated. Use natural language.",
+      },
+    ],
+    model: "openai/gpt-oss-120b",
+    temperature: 0.9,
+    max_tokens: 100,
+  });
+
+  return completion.choices[0]?.message?.content?.trim() || "";
+}
